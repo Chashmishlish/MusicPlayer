@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Music Player</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="music-player">
+        <div class="main-content">
+            <h1>Music Player</h1>
+            <button id="art-toggle" class="art-toggle">Switch to Image</button>
+
+            <div class="song-info">
+                <div class="album-art-container">
+                    <video id="album-art-video" loop muted playsinline></video>
+                    <img id="album-art-image" src="" alt="Album Art">
+                </div>
+                <h2 id="song-title">Song Title</h2>
+                <p id="artist">Artist</p>
+            </div>
+
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0">
+                <span id="duration">0:00</span>
+            </div>
+
+            <div class="controls">
+                <button id="prev-btn"><i class="fas fa-backward"></i></button>
+                <button id="play-pause-btn"><i class="fas fa-play"></i></button>
+                <button id="next-btn"><i class="fas fa-forward"></i></button>
+            </div>
+
+            <div class="volume-control">
+                <label for="volume"><i class="fas fa-volume-up"></i></label>
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+            </div>
+
+            <label class="autoplay-label">
+                <input type="checkbox" id="autoplay" checked> Autoplay
+            </label>
+        </div>
+
+        <!-- SCROLLABLE PLAYLIST (FIXED HEIGHT) -->
+        <div class="playlist-sidebar">
+            <h3>Playlist</h3>
+            <div class="playlist-scroll-container">
+                <ul id="playlist"></ul>
+            </div>
+        </div>
+
+        <div class="current-song-bar">
+            <img id="current-song-art" src="" alt="Current Song Art">
+            <div class="current-song-info">
+                <span id="current-song-title">Song Title</span>
+                <span id="current-artist">Artist</span>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio" src=""></audio>
+    <script src="script.js"></script>
+</body>
+</html>
